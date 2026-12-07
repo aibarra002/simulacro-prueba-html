@@ -1,0 +1,161 @@
+/* =========================================
+   1. VARIABLES Y RESET BASE
+   ========================================= */
+:root {
+  --bg-main: #141212;
+  --bg-card: #1c1a1a;
+  --accent-blue: #a5c4ff;
+  --accent-glow: rgba(165, 196, 255, 0.12);
+  --text-white: #ffffff;
+  --text-muted: #9e9a9a;
+  --border-subtle: #2e2b2b;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg-main);
+  color: var(--text-white);
+  font-family: 'Inter', sans-serif;
+  line-height: 1.6;
+  overflow-x: hidden;
+  /* Resplandores ambientales sutiles en los bordes izquierdo y derecho */
+  background-image: 
+    radial-gradient(circle at 0% 42%, var(--accent-glow) 0%, transparent 28%),
+    radial-gradient(circle at 100% 62%, var(--accent-glow) 0%, transparent 28%);
+}
+
+.container {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+.btn-primary {
+  background-color: var(--accent-blue);
+  color: #050246;
+  padding: 12px 24px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+  display: inline-block;
+  transition: transform 0.2s, opacity 0.2s;
+}
+
+.btn-primary:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+.btn-outline {
+  border: 1px solid var(--border-subtle);
+  color: var(--text-white);
+  padding: 10px 20px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 0.85rem;
+  display: inline-block;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.btn-outline:hover {
+  border-color: var(--accent-blue);
+  color: var(--accent-blue);
+}
+
+.btn-text {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.9rem;
+  margin-left: 20px;
+  transition: color 0.2s;
+}
+
+.btn-text:hover {
+  color: var(--text-white);
+}
+.hero-image img {
+  width: 100%;
+  max-width: 360px;
+  height: 360px;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 24px 24px 24px 100px;
+  display: block;
+  margin-left: auto;
+}
+/* Contenedor principal de la barra */
+.navbar {
+  display: flex;
+  justify-content: space-between; /* Separa los 3 bloques: izquierda, centro y derecha */
+  align-items: center;            /* Centra todo verticalmente */
+  padding-top: 24px;
+  padding-bottom: 24px;
+}
+
+/* Estilo del Logo */
+.logo {
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--text-white);
+  text-decoration: none;
+  letter-spacing: -0.02em;
+}
+
+.logo span {
+  color: var(--accent-blue);
+}
+
+/* Lista de enlaces centrales */
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 28px; /* Espacio uniforme entre cada enlace */
+}
+
+.nav-links a {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.nav-links a:hover {
+  color: var(--text-white);
+}
+.dropdown {
+  position: relative;
+}
+
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  margin-top: 12px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  min-width: 160px;
+  padding: 8px 0;
+  z-index: 100;
+}
+.dropdown:hover .dropdown-menu {
+  display: flex;
+  flex-direction: column;
+}
+
+.dropdown-menu a {
+  padding: 10px 16px;
+  display: block;
+}
+
+.dropdown-menu a:hover {
+  background-color: rgba(28, 78, 171, 0.08);
+  color: var(--accent-blue);
+}
